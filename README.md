@@ -121,12 +121,9 @@ Every endpoint except `/health` needs the `X-API-Key` header.
 
 ## GitHub Actions
 
-[`pr-scan.yml`](.github/workflows/pr-scan.yml) starts BLACKBOX inside the workflow, scans the code, and fails the check if the gate blocks the change. It needs these repository secrets:
+[`pr-scan.yml`](.github/workflows/pr-scan.yml) starts BLACKBOX inside the workflow, scans the code, and fails the check if the gate blocks the change. It also posts the result as a comment on pull requests.
 
-| Secret | Used for |
-|---|---|
-| `GATE_API_KEY` | The API key shared by the workflow and the gate service |
-| `TOKEN_GITHUB` | Commenting on pull requests |
+Add one repository secret, `GATE_API_KEY`, with any long random value. The workflow and the gate service share it.
 
 ## Project layout
 
