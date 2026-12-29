@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from fastapi import Depends
 from sqlalchemy.orm import Session
 
+from app.auth import verify_api_key
 from app.db.session import get_db
 
 from app.crud.prioritized import (
@@ -22,6 +23,7 @@ router = APIRouter(
 @router.get(
     "/prioritized",
     response_model=PrioritizedFindingsResponse,
+    dependencies=[Depends(verify_api_key)],
 )
 def prioritized_findings(
     service: str,
