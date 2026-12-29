@@ -18,7 +18,6 @@ env:
   SERVICE_NAME: gate-service
   ENVIRONMENT: dev
   GATE_URL: http://localhost:8000
-  GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
   COMMIT_SHA: abc123
   POSTGRES_DB: blackbox
   POSTGRES_USER: blackbox
@@ -258,7 +257,7 @@ jobs:
         working-directory: gate-service
         env:
           GATE_URL: ${{ env.GATE_URL }}
-          GATE_API_KEY: ${{ env.GATE_API_KEY }}
+          GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
         run: |
           python -m scripts.send_findings
 
@@ -272,7 +271,7 @@ jobs:
           SERVICE_NAME: ${{ env.SERVICE_NAME }}
           COMMIT_SHA: ${{ github.sha }}
           GATE_URL: ${{ env.GATE_URL }}
-          GATE_API_KEY: ${{ env.GATE_API_KEY }}
+          GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
         run: |
           python -m scripts.evaluate_gate
 
@@ -288,7 +287,7 @@ jobs:
           COMMIT_SHA: ${{ github.sha }}
 
           GATE_URL: ${{ env.GATE_URL }}
-          GATE_API_KEY: ${{ env.GATE_API_KEY }}
+          GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
 
           GITHUB_TOKEN: ${{ secrets.TOKEN_GITHUB }}
           GITHUB_REPOSITORY: ${{ github.repository }}
