@@ -18,7 +18,6 @@ env:
   SERVICE_NAME: gate-service
   ENVIRONMENT: dev
   GATE_URL: http://localhost:8000
-  GATE_API_KEY: dnfkdfjaf422nfr3nrn34j5344f3rf
   COMMIT_SHA: abc123
   POSTGRES_DB: blackbox
   POSTGRES_USER: blackbox
@@ -47,7 +46,7 @@ jobs:
           cat > gate-service/.env <<EOF
           DATABASE_URL=postgresql://blackbox:8929@postgres:5432/blackbox
           BLACKBOX_API_KEY=${{ secrets.GATE_API_KEY }}
-          GITHUB_TOKEN=${{ secrets.TOKEN_GITHUB }}
+          GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}
           POSTGRES_DB=blackbox
           POSTGRES_USER=blackbox
           POSTGRES_PASSWORD=8929
@@ -108,6 +107,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          # used by scripts/pr_comment.py
+          pip install PyGithub==2.11.0
 
       ##############################################################
       # Install Semgrep
@@ -258,7 +259,7 @@ jobs:
         working-directory: gate-service
         env:
           GATE_URL: ${{ env.GATE_URL }}
-          GATE_API_KEY: ${{ env.GATE_API_KEY }}
+          GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
         run: |
           python -m scripts.send_findings
 
@@ -272,7 +273,7 @@ jobs:
           SERVICE_NAME: ${{ env.SERVICE_NAME }}
           COMMIT_SHA: ${{ github.sha }}
           GATE_URL: ${{ env.GATE_URL }}
-          GATE_API_KEY: ${{ env.GATE_API_KEY }}
+          GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
         run: |
           python -m scripts.evaluate_gate
 
@@ -288,9 +289,9 @@ jobs:
           COMMIT_SHA: ${{ github.sha }}
 
           GATE_URL: ${{ env.GATE_URL }}
-          GATE_API_KEY: ${{ env.GATE_API_KEY }}
+          GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
 
-          GITHUB_TOKEN: ${{ secrets.TOKEN_GITHUB }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
 

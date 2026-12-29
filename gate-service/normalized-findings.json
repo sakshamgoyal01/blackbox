@@ -29,11 +29,11 @@
         "Lines": [
           {
             "Number": 3,
-            "Content": "BLACKBOX_API_KEY=dnfkdfjaf422nfr3nrn34j5344f3rf",
+            "Content": "BLACKBOX_API_KEY=******************************",
             "IsCause": false,
             "Annotation": "",
             "Truncated": false,
-            "Highlighted": "BLACKBOX_API_KEY=dnfkdfjaf422nfr3nrn34j5344f3rf",
+            "Highlighted": "BLACKBOX_API_KEY=******************************",
             "FirstCause": false,
             "LastCause": false
           },

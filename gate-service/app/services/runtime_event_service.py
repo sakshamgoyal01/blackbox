@@ -60,6 +60,8 @@ def store_runtime_event(
         detected_at=event.time,
     )
 
+    return create_runtime_event(db, runtime_event)
+
 
 def get_runtime_events(
     db: Session,
